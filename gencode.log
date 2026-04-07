@@ -1,0 +1,1266 @@
+Clearing image directory: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box
+Clearing image directory: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_0
+Cleaned directory: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_0 (directory structure retained)
+Generate code for task:  lift_dual_box (1/5)
+start generating
+end generating
+start generating
+end generating
+Observation Output:  # task_name: lift_dual_box
+# task_step:
+1. Capture initial scene state before any robot motion.
+2. Open both grippers.
+3. Both arms grasp opposite sides of the tea box.
+4. Lift the tea box upward with both arms together.
+5. Capture final scene state after lifting is complete.
+
+# task_code:
+```python
+from envs._base_task import Base_Task
+from envs.lift_dual_box import lift_dual_box
+from envs.utils import *
+import sapien
+
+class gpt_lift_dual_box(lift_dual_box):
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_0")
+
+        # Open both grippers first for a clean dual-arm grasp
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_0")
+
+        # Grasp opposite sides of the tea box simultaneously:
+        # left arm uses contact points [0,1,2,3], right arm uses [4,5,6,7]
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_sides", generate_num_id="generate_num_0")
+
+        # Lift upward together to a stable height while maintaining grasp
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis='world'),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis='world')
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted_up", generate_num_id="generate_num_0")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_0")
+```
+Task Name:  lift_dual_box
+Task Description:  Use both arms to grasp the two sides of the tea box and lift it upward together.                        The tea box is placed near the center of the table.                        Grasp the left side with the left arm and the right side with the right arm,                        then lift the box to a stable height without releasing it.                        Note: The tea box model has two grasp point groups. Use contact points [0, 1, 2, 3] for one side and [4, 5, 6, 7] for the opposite side.
+missing pytorch3d
+[34mTask name: lift_dual_box[0m
+[93m[Start Testing Task Success Rate][0m
+
+[92m=== play_once source code ===[0m
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_0")
+
+        # Open both grippers first for a clean dual-arm grasp
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_0")
+
+        # Grasp opposite sides of the tea box simultaneously:
+        # left arm uses contact points [0,1,2,3], right arm uses [4,5,6,7]
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_sides", generate_num_id="generate_num_0")
+
+        # Lift upward together to a stable height while maintaining grasp
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis='world'),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis='world')
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted_up", generate_num_id="generate_num_0")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_0")
+
+[92m=== End ===[0m
+
+-------------
+simulate data episode 0 fail! (seed = 0)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 1)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 2)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+simulate data episode 0 fail! (seed = 3)
+-------------
+simulate data episode 0 fail! (seed = 4)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+simulate data episode 0 fail! (seed = 5)
+-------------
+simulate data episode 0 fail! (seed = 6)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 7)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 8)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 9)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+
+Complete test, success rate: 0/10
+Error message: ['Traceback (most recent call last):\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run\n    TASK_ENV.play_once()\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once\n    self.grasp_actor(\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor\n    Action(arm_tag, "move", target_pose=pre_grasp_pose),\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__\n    assert (target_pose is not None), "target_pose cannot be None for move action."\nAssertionError: target_pose cannot be None for move action.\n', 'The left arm failed to grasp the object', 'The right arm failed to grasp the object', 'The target position of the object is incorrect.', 'Plan execution failed', 'Unknown error occurred during execution']
+Run records: ['Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Plan execution failed', 'Error: target_pose cannot be None for move action.', 'Plan execution failed', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.']
+error_num: [8, 0, 0, 0, 2, 0]
+Failed to generate code for task: lift_dual_box 0
+Error message: 
+Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+Analyzing run records to determine which error to observe...
+Selected to observe error at index 3: Plan execution failed
+Selected observation index observe_index=3, corresponding error: Plan execution failed
+Looking for images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_0
+Looking for task images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_0
+Observation feedback:  Error: No images found for episode 3 in directory /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_0
+Observation feedback collected
+Generate code for task:  lift_dual_box (2/5)
+start generating
+end generating
+start generating
+end generating
+Observation Output:  # task_name: lift_dual_box
+# task_step:
+1. Initial scene before any robot motion
+2. Both grippers opened
+3. Both arms grasp opposite sides of the tea box
+4. Tea box lifted upward by both arms
+5. Final scene after task completion
+
+# task_code:
+```python
+from envs._base_task import Base_Task
+from envs.lift_dual_box import lift_dual_box
+from envs.utils import *
+import sapien
+
+class gpt_lift_dual_box(lift_dual_box):
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_1")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_1")
+
+        # Grasp opposite sides of the tea box with specified contact-point groups
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3],   # one side (left arm)
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7],   # opposite side (right arm)
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_1")
+
+        # Lift upward together and keep holding
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted_up", generate_num_id="generate_num_1")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_1")
+```
+Task Name:  lift_dual_box
+Task Description:  Use both arms to grasp the two sides of the tea box and lift it upward together.                        The tea box is placed near the center of the table.                        Grasp the left side with the left arm and the right side with the right arm,                        then lift the box to a stable height without releasing it.                        Note: The tea box model has two grasp point groups. Use contact points [0, 1, 2, 3] for one side and [4, 5, 6, 7] for the opposite side.
+Failed to generate code, error message: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+, error count: 8
+The error may be caused by: 
+1. pre_dis_axis is not set correctly in the place_actor function; 
+2. the functional point is not set correctly in the place_actor function; 
+3. The pre_dis or dis is not set correctly in the place_actor function;
+4. The constrain is not set correctly in the place_actor function, free or align is not constantly fixed, if the code did not have above error, please try to set the constrain to another value.
+5. The code didn't take into account the note given in the example function.
+The task can be accomplished only through the existing API and example function, please do not use any other API that is not listed in the available API list and examples.
+
+[34mTask name: lift_dual_box[0m
+[93m[Start Testing Task Success Rate][0m
+
+[92m=== play_once source code ===[0m
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_1")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_1")
+
+        # Grasp opposite sides of the tea box with specified contact-point groups
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3],   # one side (left arm)
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7],   # opposite side (right arm)
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_1")
+
+        # Lift upward together and keep holding
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted_up", generate_num_id="generate_num_1")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_1")
+
+[92m=== End ===[0m
+
+-------------
+simulate data episode 0 fail! (seed = 0)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 1)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 2)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+simulate data episode 0 fail! (seed = 3)
+-------------
+simulate data episode 0 fail! (seed = 4)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+simulate data episode 0 fail! (seed = 5)
+-------------
+simulate data episode 0 fail! (seed = 6)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 7)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 8)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 9)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+
+Complete test, success rate: 0/10
+Error message: ['Traceback (most recent call last):\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run\n    TASK_ENV.play_once()\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once\n    self.grasp_actor(\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor\n    Action(arm_tag, "move", target_pose=pre_grasp_pose),\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__\n    assert (target_pose is not None), "target_pose cannot be None for move action."\nAssertionError: target_pose cannot be None for move action.\n', 'The left arm failed to grasp the object', 'The right arm failed to grasp the object', 'The target position of the object is incorrect.', 'Plan execution failed', 'Unknown error occurred during execution']
+Run records: ['Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Plan execution failed', 'Error: target_pose cannot be None for move action.', 'Plan execution failed', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.']
+error_num: [8, 0, 0, 0, 2, 0]
+Failed to generate code for task: lift_dual_box 1
+Error message: 
+Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+Analyzing run records to determine which error to observe...
+Selected to observe error at index 3: Plan execution failed
+Selected observation index observe_index=3, corresponding error: Plan execution failed
+Looking for images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_1
+Looking for task images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_1
+Observation feedback:  Error: No images found for episode 3 in directory /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_1
+Observation feedback collected
+Generate code for task:  lift_dual_box (3/5)
+start generating
+end generating
+start generating
+end generating
+Observation Output:  # task_name: lift_dual_box
+# task_step:
+1. Capture initial scene before any robot motion
+2. Open both grippers
+3. Grasp the tea box from opposite sides with both arms
+4. Lift the tea box upward together while maintaining grasp
+5. Capture final scene after task completion
+
+# task_code:
+```python
+from envs._base_task import Base_Task
+from envs.lift_dual_box import lift_dual_box
+from envs.utils import *
+import sapien
+
+class gpt_lift_dual_box(lift_dual_box):
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_2")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_2")
+
+        # Grasp opposite sides using the two required contact-point groups
+        # Left arm -> one side [0,1,2,3], Right arm -> opposite side [4,5,6,7]
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_2")
+
+        # Lift together and keep holding (do not release)
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted", generate_num_id="generate_num_2")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_2")
+```
+Task Name:  lift_dual_box
+Task Description:  Use both arms to grasp the two sides of the tea box and lift it upward together.                        The tea box is placed near the center of the table.                        Grasp the left side with the left arm and the right side with the right arm,                        then lift the box to a stable height without releasing it.                        Note: The tea box model has two grasp point groups. Use contact points [0, 1, 2, 3] for one side and [4, 5, 6, 7] for the opposite side.
+Failed to generate code, error message: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 22, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+, error count: 8
+The error may be caused by: 
+1. pre_dis_axis is not set correctly in the place_actor function; 
+2. the functional point is not set correctly in the place_actor function; 
+3. The pre_dis or dis is not set correctly in the place_actor function;
+4. The constrain is not set correctly in the place_actor function, free or align is not constantly fixed, if the code did not have above error, please try to set the constrain to another value.
+5. The code didn't take into account the note given in the example function.
+The task can be accomplished only through the existing API and example function, please do not use any other API that is not listed in the available API list and examples.
+
+[34mTask name: lift_dual_box[0m
+[93m[Start Testing Task Success Rate][0m
+
+[92m=== play_once source code ===[0m
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_2")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_2")
+
+        # Grasp opposite sides using the two required contact-point groups
+        # Left arm -> one side [0,1,2,3], Right arm -> opposite side [4,5,6,7]
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_2")
+
+        # Lift together and keep holding (do not release)
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted", generate_num_id="generate_num_2")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_2")
+
+[92m=== End ===[0m
+
+-------------
+simulate data episode 0 fail! (seed = 0)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 1)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 2)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+simulate data episode 0 fail! (seed = 3)
+-------------
+simulate data episode 0 fail! (seed = 4)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+simulate data episode 0 fail! (seed = 5)
+-------------
+simulate data episode 0 fail! (seed = 6)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 7)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 8)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 9)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+
+Complete test, success rate: 0/10
+Error message: ['Traceback (most recent call last):\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run\n    TASK_ENV.play_once()\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once\n    self.grasp_actor(\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor\n    Action(arm_tag, "move", target_pose=pre_grasp_pose),\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__\n    assert (target_pose is not None), "target_pose cannot be None for move action."\nAssertionError: target_pose cannot be None for move action.\n', 'The left arm failed to grasp the object', 'The right arm failed to grasp the object', 'The target position of the object is incorrect.', 'Plan execution failed', 'Unknown error occurred during execution']
+Run records: ['Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Plan execution failed', 'Error: target_pose cannot be None for move action.', 'Plan execution failed', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.']
+error_num: [8, 0, 0, 0, 2, 0]
+Failed to generate code for task: lift_dual_box 2
+Error message: 
+Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+Analyzing run records to determine which error to observe...
+Selected to observe error at index 3: Plan execution failed
+Selected observation index observe_index=3, corresponding error: Plan execution failed
+Looking for images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_2
+Looking for task images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_2
+Observation feedback:  Error: No images found for episode 3 in directory /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_2
+Observation feedback collected
+Generate code for task:  lift_dual_box (4/5)
+start generating
+end generating
+start generating
+end generating
+Observation Output:  # task_name: lift_dual_box
+# task_step:
+1. Capture the initial scene before any robot motion.
+2. Open both grippers (visible gripper state change).
+3. Grasp the box from opposite sides with both arms (arms move and contact the box).
+4. Lift the box upward together (box and arms move up).
+5. Capture the final scene after task execution.
+
+# task_code:
+```python
+from envs._base_task import Base_Task
+from envs.lift_dual_box import lift_dual_box
+from envs.utils import *
+import sapien
+
+class gpt_lift_dual_box(lift_dual_box):
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_3")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_3")
+
+        # Grasp opposite sides using the specified contact point groups
+        # (set pre_grasp_dis=0 to avoid invalid pre-grasp pose generation in this task)
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.0,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.0,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_3")
+
+        # Lift together and keep holding
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted", generate_num_id="generate_num_3")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_3")
+```
+Task Name:  lift_dual_box
+Task Description:  Use both arms to grasp the two sides of the tea box and lift it upward together.                        The tea box is placed near the center of the table.                        Grasp the left side with the left arm and the right side with the right arm,                        then lift the box to a stable height without releasing it.                        Note: The tea box model has two grasp point groups. Use contact points [0, 1, 2, 3] for one side and [4, 5, 6, 7] for the opposite side.
+Failed to generate code, error message: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+, error count: 8
+The error may be caused by: 
+1. pre_dis_axis is not set correctly in the place_actor function; 
+2. the functional point is not set correctly in the place_actor function; 
+3. The pre_dis or dis is not set correctly in the place_actor function;
+4. The constrain is not set correctly in the place_actor function, free or align is not constantly fixed, if the code did not have above error, please try to set the constrain to another value.
+5. The code didn't take into account the note given in the example function.
+The task can be accomplished only through the existing API and example function, please do not use any other API that is not listed in the available API list and examples.
+
+[34mTask name: lift_dual_box[0m
+[93m[Start Testing Task Success Rate][0m
+
+[92m=== play_once source code ===[0m
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_3")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_3")
+
+        # Grasp opposite sides using the specified contact point groups
+        # (set pre_grasp_dis=0 to avoid invalid pre-grasp pose generation in this task)
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.0,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.0,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_3")
+
+        # Lift together and keep holding
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted", generate_num_id="generate_num_3")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_3")
+
+[92m=== End ===[0m
+
+-------------
+simulate data episode 0 fail! (seed = 0)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 1)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 2)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 3)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 4)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 5)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 6)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 7)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 8)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+-------------
+simulate data episode 0 fail! (seed = 9)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+
+Complete test, success rate: 0/10
+Error message: ['Traceback (most recent call last):\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run\n    TASK_ENV.play_once()\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once\n    self.grasp_actor(\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor\n    Action(arm_tag, "move", target_pose=pre_grasp_pose),\n  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__\n    assert (target_pose is not None), "target_pose cannot be None for move action."\nAssertionError: target_pose cannot be None for move action.\n', 'The left arm failed to grasp the object', 'The right arm failed to grasp the object', 'The target position of the object is incorrect.', 'Plan execution failed', 'Unknown error occurred during execution']
+Run records: ['Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.', 'Error: target_pose cannot be None for move action.']
+error_num: [10, 0, 0, 0, 0, 0]
+Failed to generate code for task: lift_dual_box 3
+Error message: 
+Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+Analyzing run records to determine which error to observe...
+Selected to observe error at index 0: Error: target_pose cannot be None for move action.
+Selected observation index observe_index=0, corresponding error: Error: target_pose cannot be None for move action.
+Looking for images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_3
+Looking for task images in: /userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/camera_images/lift_dual_box/generate_num_3
+Image search pattern: episode0_*.png, number of files found: 2
+Error occurred while calling the image understanding API: Error code: 503 - {'error': {'code': 'model_not_found', 'message': '分組 code 下模型 gpt-5.3 無可用管道（distributor） (request id: 20260407200013612325811039eyfyl)', 'type': 'new_api_error'}}
+Observation feedback:  Error occurred while calling the image understanding API: Error code: 503 - {'error': {'code': 'model_not_found', 'message': '分組 code 下模型 gpt-5.3 無可用管道（distributor） (request id: 20260407200013612325811039eyfyl)', 'type': 'new_api_error'}}
+Observation feedback collected
+Generate code for task:  lift_dual_box (5/5)
+start generating
+end generating
+start generating
+end generating
+Observation Output:  # task_name: lift_dual_box
+# task_step:
+1. Capture the initial scene before any robot motion.
+2. Open both grippers (visible gripper state change).
+3. Grasp the tea box on opposite sides with both arms (arms move and establish grasp/contact).
+4. Lift the box upward with both arms while maintaining the grasp (box pose changes).
+5. Capture the final scene after task completion.
+
+# task_code:
+```python
+from envs._base_task import Base_Task
+from envs.lift_dual_box import lift_dual_box
+from envs.utils import *
+import sapien
+
+class gpt_lift_dual_box(lift_dual_box):
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_4")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_4")
+
+        # Grasp opposite sides of the tea box simultaneously using the required contact-point groups
+        # Left arm -> one side [0,1,2,3], Right arm -> opposite side [4,5,6,7]
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_4")
+
+        # Lift together while keeping grasp (do not release)
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted", generate_num_id="generate_num_4")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_4")
+```
+Task Name:  lift_dual_box
+Task Description:  Use both arms to grasp the two sides of the tea box and lift it upward together.                        The tea box is placed near the center of the table.                        Grasp the left side with the left arm and the right side with the right arm,                        then lift the box to a stable height without releasing it.                        Note: The tea box model has two grasp point groups. Use contact points [0, 1, 2, 3] for one side and [4, 5, 6, 7] for the opposite side.
+Failed to generate code, error message: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+, error count: 10
+The error may be caused by: 
+1. pre_dis_axis is not set correctly in the place_actor function; 
+2. the functional point is not set correctly in the place_actor function; 
+3. The pre_dis or dis is not set correctly in the place_actor function;
+4. The constrain is not set correctly in the place_actor function, free or align is not constantly fixed, if the code did not have above error, please try to set the constrain to another value.
+5. The code didn't take into account the note given in the example function.
+The task can be accomplished only through the existing API and example function, please do not use any other API that is not listed in the available API list and examples.
+
+[34mTask name: lift_dual_box[0m
+[93m[Start Testing Task Success Rate][0m
+
+[92m=== play_once source code ===[0m
+    def play_once(self):
+        left_arm = ArmTag("left")
+        right_arm = ArmTag("right")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step1_initial_scene", generate_num_id="generate_num_4")
+
+        # Open both grippers first
+        self.move(
+            self.open_gripper(arm_tag=left_arm, pos=1.0),
+            self.open_gripper(arm_tag=right_arm, pos=1.0)
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step2_grippers_opened", generate_num_id="generate_num_4")
+
+        # Grasp opposite sides of the tea box simultaneously using the required contact-point groups
+        # Left arm -> one side [0,1,2,3], Right arm -> opposite side [4,5,6,7]
+        self.move(
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=left_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[0, 1, 2, 3]
+            ),
+            self.grasp_actor(
+                actor=self.box,
+                arm_tag=right_arm,
+                pre_grasp_dis=0.08,
+                grasp_dis=0.0,
+                gripper_pos=0.0,
+                contact_point_id=[4, 5, 6, 7]
+            )
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step3_box_grasped_both_arms", generate_num_id="generate_num_4")
+
+        # Lift together while keeping grasp (do not release)
+        self.move(
+            self.move_by_displacement(arm_tag=left_arm, z=0.10, move_axis="world"),
+            self.move_by_displacement(arm_tag=right_arm, z=0.10, move_axis="world")
+        )
+        self.save_camera_images(task_name="lift_dual_box", step_name="step4_box_lifted", generate_num_id="generate_num_4")
+
+        self.save_camera_images(task_name="lift_dual_box", step_name="step5_final_scene", generate_num_id="generate_num_4")
+
+[92m=== End ===[0m
+
+-------------
+simulate data episode 0 fail! (seed = 0)
+Error: Traceback (most recent call last):
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/code_gen/test_gen_code.py", line 261, in run
+    TASK_ENV.play_once()
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs_gen/gpt_lift_dual_box.py", line 23, in play_once
+    self.grasp_actor(
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/_base_task.py", line 1205, in grasp_actor
+    Action(arm_tag, "move", target_pose=pre_grasp_pose),
+  File "/userhome/cs2/bylinmou/RoboTwin/RoboTwinRepo/envs/utils/action.py", line 76, in __init__
+    assert (target_pose is not None), "target_pose cannot be None for move action."
+AssertionError: target_pose cannot be None for move action.
+
+-------------
+Testing interrupted by user
+Failed to generate code for task: lift_dual_box 4
+Error message: 
+Testing interrupted by user
+Analyzing run records to determine which error to observe...

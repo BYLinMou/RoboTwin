@@ -9,8 +9,8 @@ class lift_dual_box(Base_Task):
         super()._init_task_env_(**kwags)
 
     def load_actors(self):
-        self.model_name = "112_tea-box"
-        self.model_id = 0
+        self.model_name = "062_plasticbox"
+        self.model_id = 10
         self.box = rand_create_actor(
             self,
             modelname=self.model_name,
