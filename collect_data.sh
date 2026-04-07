@@ -4,7 +4,9 @@ task_name=${1}
 task_config=${2}
 gpu_id=${3}
 
-./script/.update_path.sh > /dev/null 2>&1
+# Ensure embodiment configs have correct absolute asset paths.
+# (Replaces legacy .update_path.sh which no longer exists.)
+python ./script/update_embodiment_config_path.py > /dev/null 2>&1 || true
 
 export CUDA_VISIBLE_DEVICES=${gpu_id}
 
