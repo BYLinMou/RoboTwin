@@ -271,6 +271,7 @@ try:
             return result_p, result_q
     
 except Exception as e:
+    CuroboPlanner = None
     print('[planner.py]: Something wrong happened when importing CuroboPlanner! Please check if Curobo is installed correctly. If the problem still exists, you can install Curobo from https://github.com/NVlabs/curobo manually.')
     print('Exception traceback:')
     traceback.print_exc()
