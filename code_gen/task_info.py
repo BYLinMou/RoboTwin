@@ -1420,6 +1420,27 @@ TURN_SWITCH = {
     }
 }
 
+LIFT_DUAL_BOX = {
+    "task_name": "lift_dual_box",
+    "task_description": "Use both arms to grasp the two sides of the tea box and lift it upward together.\
+                        The tea box is placed near the center of the table.\
+                        Grasp the left side with the left arm and the right side with the right arm,\
+                        then lift the box to a stable height without releasing it.\
+                        Note: The tea box model has two grasp point groups. Use contact points [0, 1, 2, 3] for one side and [4, 5, 6, 7] for the opposite side.",
+    "current_code": """
+                class gpt_lift_dual_box(lift_dual_box):
+                    def play_once(self):
+                        pass
+                """,
+    "actor_list": {
+        "self.box": {
+            "name": "box",
+            "description": "The tea box that needs to be lifted with two hands.",
+            "modelname": "112_tea-box",
+        }
+    }
+}
+
 
 
 def get_all_tasks():
@@ -1428,4 +1449,3 @@ def get_all_tasks():
         for key, value in globals().items()
         if key.isupper() and isinstance(value, dict) and value  # value非空dict
     }
-

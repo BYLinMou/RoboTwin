@@ -9,6 +9,7 @@ grab_roller: 400
 handover_block: 800
 handover_mic: 600
 lift_pot: 400
+lift_dual_box: 400
 move_can_pot: 400
 move_playingcard_away: 400
 move_stapler_pad: 400
