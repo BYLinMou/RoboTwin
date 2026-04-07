@@ -18,6 +18,7 @@ open_laptop: 700
 open_microwave: 1500
 pick_diverse_bottles: 400
 pick_dual_bottles: 400
+swap_dual_bottles: 600
 place_a2b_left: 400
 place_a2b_right: 400
 place_bread_basket: 700

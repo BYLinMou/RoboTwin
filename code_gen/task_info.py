@@ -131,6 +131,42 @@ PICK_DIVERSE_BOTTLES = {
     },
 }
 
+SWAP_DUAL_BOTTLES = {
+    "task_name": "swap_dual_bottles",
+    "task_description":
+    "Use both arms to grasp two bottles in parallel and exchange their original positions. \
+                        The left arm should grasp bottle A on the left and the right arm should grasp bottle B on the right. \
+                        Keep both bottles held at the same time, move along non-interfering crossing paths, and finally place bottle A at bottle B's original position and bottle B at bottle A's original position. \
+                        Note: This is a true position swap task, not a handover and not two independent pick-and-place actions to arbitrary targets.",
+    "current_code": """
+                class gpt_swap_dual_bottles(swap_dual_bottles):
+                    def play_once(self):
+                        pass
+                """,
+    "actor_list": {
+        "self.left_bottle": {
+            "name": "left_bottle",
+            "description": "Bottle A, initially placed on the left side of the table.",
+            "modelname": "001_bottle",
+        },
+        "self.right_bottle": {
+            "name": "right_bottle",
+            "description": "Bottle B, initially placed on the right side of the table.",
+            "modelname": "001_bottle",
+        },
+        "self.left_target_pose": {
+            "name": "left_target_pose",
+            "description": "Bottle B's original pose, used as the final target pose for bottle A.",
+            "modelname": None,
+        },
+        "self.right_target_pose": {
+            "name": "right_target_pose",
+            "description": "Bottle A's original pose, used as the final target pose for bottle B.",
+            "modelname": None,
+        }
+    },
+}
+
 HANDOVER_BLOCK = {
     "task_name": "handover_block",
     "task_description":
@@ -1422,11 +1458,11 @@ TURN_SWITCH = {
 
 LIFT_DUAL_BOX = {
     "task_name": "lift_dual_box",
-    "task_description": "Use both arms to grasp the two sides of the tea box and lift it upward together.\
-                        The tea box is placed near the center of the table.\
+    "task_description": "Use both arms to grasp the two sides of the plastic box and lift it upward together.\
+                        The plastic box is placed near the center of the table.\
                         Grasp the left side with the left arm and the right side with the right arm,\
                         then lift the box to a stable height without releasing it.\
-                        Note: The tea box model has two grasp point groups. Use contact points [0, 1, 2, 3] for one side and [4, 5, 6, 7] for the opposite side.",
+                        Note: The plastic box model has edge grasp points around the rim. Prefer one side from contact points [0, 1, 2, 3] and the opposite side from [4, 5, 6, 7].",
     "current_code": """
                 class gpt_lift_dual_box(lift_dual_box):
                     def play_once(self):
@@ -1435,8 +1471,8 @@ LIFT_DUAL_BOX = {
     "actor_list": {
         "self.box": {
             "name": "box",
-            "description": "The tea box that needs to be lifted with two hands.",
-            "modelname": "112_tea-box",
+            "description": "The plastic box that needs to be lifted with two hands.",
+            "modelname": "062_plasticbox",
         }
     }
 }

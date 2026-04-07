@@ -10,16 +10,16 @@ class lift_dual_box(Base_Task):
 
     def load_actors(self):
         self.model_name = "062_plasticbox"
-        self.model_id = 10
+        self.model_id = 3
         self.box = rand_create_actor(
             self,
             modelname=self.model_name,
             model_id=self.model_id,
             xlim=[-0.05, 0.05],
             ylim=[-0.02, 0.10],
-            zlim=[0.743],
+            zlim=[0.72],
             rotate_rand=False,
-            qpos=[1, 0, 0, 0],
+            qpos=[0.5, 0.5, 0.5, 0.5],
             convex=True,
         )
 
