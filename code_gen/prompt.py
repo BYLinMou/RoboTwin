@@ -44,31 +44,22 @@ AVAILABLE_ENV_FUNCTION = {
         actions_by_arm1: Action sequence for the first arm, formatted as (arm_tag, [action1, action2, ...])\
         actions_by_arm2: Optional, action sequence for the second arm",
 
-    # "move_to_pose":
-    #     "def move_to_pose(self, arm_tag: ArmTag, target_pose: list) -> tuple[ArmTag, list[Action]].\
-    #     Moves the end-effector of the specified arm to a specific absolute pose.\
-    #     Returns: tuple[ArmTag, list[Action]] containing the move-to-pose actions.\
-    #     Args:\
-    #     arm_tag: The arm to control\
-    #     target_pose: Absolute position and/or orientation, length 3 or 7 (xyz + optional quaternion)",
-
-    # "move_by_displacement":
-    #     "def move_by_displacement(self, arm_tag: ArmTag, x=0., y=0., z=0., quat=None, move_axis='world') -> tuple[ArmTag, list[Action]].\
-    #     Moves the end-effector of the specified arm along relative directions and sets its orientation.\
-    #     Returns: tuple[ArmTag, list[Action]] containing the move-by-displacement actions.\
-    #     Args:\
-    #     arm_tag: The arm to control\
-    #     x, y, z: Displacement along each axis (in meters)\
-    #     quat: Optional quaternion specifying the target orientation; if not set, uses current orientation\
-    #     move_axis: 'world' means displacement is in world coordinates, 'arm' means displacement is in local coordinates",\
     "move_by_displacement":
-    "def move_by_displacement(self, arm_tag: ArmTag, z=0., move_axis='world') -> tuple[ArmTag, list[Action]].\
+    "def move_by_displacement(self, arm_tag: ArmTag, x=0., y=0., z=0., quat=None, move_axis='world') -> tuple[ArmTag, list[Action]].\
         Moves the end-effector of the specified arm along relative directions and sets its orientation.\
         Returns: tuple[ArmTag, list[Action]] containing the move-by-displacement actions.\
         Args:\
         arm_tag: The arm to control\
-        z: Displacement along the z-axis (in meters)\
+        x, y, z: Displacement along each axis (in meters)\
+        quat: Optional quaternion specifying the target orientation; if not set, uses current orientation\
         move_axis: 'world' means displacement is in world coordinates, 'arm' means displacement is in local coordinates",
+    "move_to_pose":
+    "def move_to_pose(self, arm_tag: ArmTag, target_pose: list | np.ndarray | sapien.Pose) -> tuple[ArmTag, list[Action]].\
+        Moves the end-effector of the specified arm to a specific absolute pose.\
+        Returns: tuple[ArmTag, list[Action]] containing the move-to-pose actions.\
+        Args:\
+        arm_tag: The arm to control\
+        target_pose: Absolute target pose, usually a predefined pose variable from the actor_list",
     "grasp_actor":
     "def grasp_actor(self, actor: Actor, arm_tag: ArmTag, pre_grasp_dis=0.1, grasp_dis=0, gripper_pos=0., contact_point_id=None) -> tuple[ArmTag, list[Action]].\
         Generates a sequence of actions to pick up the specified Actor.\

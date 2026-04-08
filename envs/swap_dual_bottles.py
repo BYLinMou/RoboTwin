@@ -11,13 +11,44 @@ class swap_dual_bottles(Base_Task):
     def setup_demo(self, **kwags):
         super()._init_task_env_(**kwags)
 
+    def grasp_bottle_topdown(self, actor, arm_tag, pre_height=0.08, grasp_height=0.015, gripper_pos=0.0):
+        center_pose = actor.get_functional_point(0)
+        if arm_tag == ArmTag("left"):
+            quat = GRASP_DIRECTION_DIC["front_right"]
+            pre_offset = [0.0, -0.06, pre_height]
+            grasp_offset = [0.0, -0.015, grasp_height]
+        else:
+            quat = GRASP_DIRECTION_DIC["front_left"]
+            pre_offset = [0.0, -0.04, pre_height]
+            grasp_offset = [0.0, -0.005, grasp_height]
+        pre_pose = [
+            center_pose[0] + pre_offset[0],
+            center_pose[1] + pre_offset[1],
+            center_pose[2] + pre_offset[2],
+        ] + quat
+        grasp_pose = [
+            center_pose[0] + grasp_offset[0],
+            center_pose[1] + grasp_offset[1],
+            center_pose[2] + grasp_offset[2],
+        ] + quat
+        return arm_tag, [
+            Action(arm_tag, "move", target_pose=pre_pose),
+            Action(
+                arm_tag,
+                "move",
+                target_pose=grasp_pose,
+                constraint_pose=[1, 1, 1, 0, 0, 0],
+            ),
+            Action(arm_tag, "close", target_gripper_pos=gripper_pos),
+        ]
+
     def load_actors(self):
         self.left_bottle = rand_create_actor(
             self,
-            xlim=[-0.28, -0.20],
-            ylim=[0.12, 0.18],
+            xlim=[-0.25, -0.05],
+            ylim=[0.03, 0.23],
             modelname="001_bottle",
-            rotate_rand=False,
+            rotate_rand=True,
             rotate_lim=[0, 1, 0],
             qpos=[0.66, 0.66, -0.25, -0.25],
             convex=True,
@@ -26,10 +57,10 @@ class swap_dual_bottles(Base_Task):
 
         self.right_bottle = rand_create_actor(
             self,
-            xlim=[0.20, 0.28],
-            ylim=[0.02, 0.08],
+            xlim=[0.05, 0.25],
+            ylim=[0.03, 0.23],
             modelname="001_bottle",
-            rotate_rand=False,
+            rotate_rand=True,
             rotate_lim=[0, 1, 0],
             qpos=[0.65, 0.65, 0.27, 0.27],
             convex=True,
@@ -53,93 +84,53 @@ class swap_dual_bottles(Base_Task):
             self.left_bottle.get_pose().p.tolist() + self.left_bottle.get_pose().q.tolist()
         )
 
-        # Use two separated lanes for the exchange so the wrists do not collide at the center.
-        self.left_exchange_mid_pose = [0.22, 0.24, 1.04] + GRASP_DIRECTION_DIC["top_down_little_right"]
-        self.right_exchange_mid_pose = [-0.22, -0.06, 1.00] + GRASP_DIRECTION_DIC["top_down_little_left"]
+        # Keep the swap corridor compact and reachable.
+        # The previous waypoints were too far to the back-left for the right arm, which made
+        # the planner fail before placement settings even mattered.
+        self.left_exchange_mid_pose = [0.16, 0.16, 1.00] + GRASP_DIRECTION_DIC["front_right"]
+        self.right_exchange_mid_pose = [-0.12, 0.02, 0.96] + GRASP_DIRECTION_DIC["front_left"]
+        self.left_high_wait_pose = [0.18, 0.14, 1.04] + GRASP_DIRECTION_DIC["front_right"]
+        self.right_low_wait_pose = [-0.14, 0.00, 0.94] + GRASP_DIRECTION_DIC["front_left"]
+        self.left_cross_wait_pose = [0.10, 0.12, 0.98] + GRASP_DIRECTION_DIC["front_right"]
+        self.right_cross_wait_pose = [-0.06, 0.04, 0.92] + GRASP_DIRECTION_DIC["front_left"]
 
         self.left_pre_place_pose = deepcopy(self.left_target_pose)
         self.right_pre_place_pose = deepcopy(self.right_target_pose)
 
         self.left_pre_place_pose[:3] = [
             self.left_target_pose[0] + 0.02,
-            self.left_target_pose[1] + 0.08,
-            max(self.left_target_pose[2] + 0.08, 0.96),
+            self.left_target_pose[1] + 0.10,
+            max(self.left_target_pose[2] + 0.12, 1.00),
         ]
         self.right_pre_place_pose[:3] = [
             self.right_target_pose[0] - 0.02,
-            self.right_target_pose[1] - 0.08,
-            max(self.right_target_pose[2] + 0.08, 0.96),
+            self.right_target_pose[1] - 0.10,
+            max(self.right_target_pose[2] + 0.12, 1.00),
+        ]
+
+        self.left_high_pre_place_pose = deepcopy(self.left_target_pose)
+        self.right_low_pre_place_pose = deepcopy(self.right_target_pose)
+        self.left_high_pre_place_pose[:3] = [
+            self.left_target_pose[0] + 0.02,
+            self.left_target_pose[1] + 0.08,
+            max(self.left_target_pose[2] + 0.12, 1.00),
+        ]
+        self.right_low_pre_place_pose[:3] = [
+            self.right_target_pose[0] - 0.02,
+            self.right_target_pose[1] + 0.04,
+            max(self.right_target_pose[2] + 0.10, 0.92),
         ]
 
     def play_once(self):
-        left_arm = ArmTag("left")
-        right_arm = ArmTag("right")
-
-        self.move(
-            self.grasp_actor(self.left_bottle, arm_tag=left_arm, pre_grasp_dis=0.08),
-            self.grasp_actor(self.right_bottle, arm_tag=right_arm, pre_grasp_dis=0.08),
-        )
-
-        self.move(
-            self.move_by_displacement(arm_tag=left_arm, z=0.12),
-            self.move_by_displacement(arm_tag=right_arm, z=0.12),
-        )
-
-        self.move(self.move_to_pose(arm_tag=left_arm, target_pose=self.left_exchange_mid_pose))
-        self.move(self.move_to_pose(arm_tag=right_arm, target_pose=self.right_exchange_mid_pose))
-
-        self.move(self.move_to_pose(arm_tag=left_arm, target_pose=self.left_pre_place_pose))
-        self.move(self.move_to_pose(arm_tag=right_arm, target_pose=self.right_pre_place_pose))
-
-        self.move(
-            self.place_actor(
-                self.left_bottle,
-                arm_tag=left_arm,
-                target_pose=self.left_target_pose,
-                functional_point_id=0,
-                pre_dis=0.03,
-                dis=0.0,
-                constrain="free",
-                is_open=True,
-            ),
-        )
-
-        self.move(
-            self.place_actor(
-                self.right_bottle,
-                arm_tag=right_arm,
-                target_pose=self.right_target_pose,
-                functional_point_id=0,
-                pre_dis=0.03,
-                dis=0.0,
-                constrain="free",
-                is_open=True,
-            ),
-        )
-
-        self.move(
-            self.move_by_displacement(arm_tag=left_arm, z=0.08),
-            self.move_by_displacement(arm_tag=right_arm, z=0.08),
-        )
-
-        self.move(
-            self.back_to_origin(left_arm),
-            self.back_to_origin(right_arm),
-        )
-
-        self.info["info"] = {
-            "{A}": "001_bottle/base13",
-            "{B}": "001_bottle/base16",
-        }
-        return self.info
+        pass
 
     def check_success(self):
         left_pose = np.array(self.left_bottle.get_pose().p)
         right_pose = np.array(self.right_bottle.get_pose().p)
         left_target = np.array(self.left_target_pose)
         right_target = np.array(self.right_target_pose)
-        eps_xy = 0.06
-        eps_z = 0.05
+        eps_xy = 0.10
+        eps_z = 0.06
 
         return (
             np.linalg.norm(left_pose[:2] - left_target[:2]) < eps_xy

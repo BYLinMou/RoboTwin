@@ -137,10 +137,24 @@ SWAP_DUAL_BOTTLES = {
     "Use both arms to grasp two bottles in parallel and exchange their original positions. \
                         The left arm should grasp bottle A on the left and the right arm should grasp bottle B on the right. \
                         Keep both bottles held at the same time, move along non-interfering crossing paths, and finally place bottle A at bottle B's original position and bottle B at bottle A's original position. \
+                        Use the provided waiting poses and pre-place poses to make the swap easier: keep one bottle at a higher waiting pose while the other bottle moves through a lower lane, instead of letting both arms cross at the same height. \
+                        Prefer compact, reachable waiting poses near the center-front area instead of far back-side waypoints. \
+                        Once both bottles are successfully swapped and released, the task is already complete; do not add unnecessary long retreat motions if they are not needed. \
                         Note: This is a true position swap task, not a handover and not two independent pick-and-place actions to arbitrary targets.",
     "current_code": """
                 class gpt_swap_dual_bottles(swap_dual_bottles):
                     def play_once(self):
+                        left_arm = ArmTag("left")
+                        right_arm = ArmTag("right")
+
+                        # You can use the predefined layered waiting poses to avoid
+                        # both arms crossing at the same height during the swap.
+                        # Example:
+                        # self.move(self.move_to_pose(arm_tag=left_arm, target_pose=self.left_high_wait_pose))
+                        # self.move(self.move_to_pose(arm_tag=right_arm, target_pose=self.right_low_wait_pose))
+                        # Keep the swap corridor compact. Do not send either arm to an unnecessarily
+                        # far back-side waypoint, and do not force a final back_to_origin if the
+                        # bottles have already been swapped and released successfully.
                         pass
                 """,
     "actor_list": {
@@ -162,6 +176,47 @@ SWAP_DUAL_BOTTLES = {
         "self.right_target_pose": {
             "name": "right_target_pose",
             "description": "Bottle A's original pose, used as the final target pose for bottle B.",
+            "modelname": None,
+        }
+        ,
+        "self.left_high_wait_pose": {
+            "name": "left_high_wait_pose",
+            "description": "A high waiting pose on the right-front side for the left arm to hold bottle A above the crossing area while the right arm moves below.",
+            "modelname": None,
+        },
+        "self.right_low_wait_pose": {
+            "name": "right_low_wait_pose",
+            "description": "A lower waiting pose on the left-back side for the right arm to hold bottle B in a lower lane during the swap.",
+            "modelname": None,
+        },
+        "self.left_cross_wait_pose": {
+            "name": "left_cross_wait_pose",
+            "description": "An intermediate crossing pose for the left arm in the upper lane.",
+            "modelname": None,
+        },
+        "self.right_cross_wait_pose": {
+            "name": "right_cross_wait_pose",
+            "description": "An intermediate crossing pose for the right arm in the lower lane.",
+            "modelname": None,
+        },
+        "self.left_high_pre_place_pose": {
+            "name": "left_high_pre_place_pose",
+            "description": "A higher pre-place pose near bottle B's original position for bottle A before final release.",
+            "modelname": None,
+        },
+        "self.right_low_pre_place_pose": {
+            "name": "right_low_pre_place_pose",
+            "description": "A lower pre-place pose near bottle A's original position for bottle B before final release.",
+            "modelname": None,
+        },
+        "self.left_pre_place_pose": {
+            "name": "left_pre_place_pose",
+            "description": "A generic pre-place pose near bottle B's original position.",
+            "modelname": None,
+        },
+        "self.right_pre_place_pose": {
+            "name": "right_pre_place_pose",
+            "description": "A generic pre-place pose near bottle A's original position.",
             "modelname": None,
         }
     },
