@@ -132,9 +132,7 @@ class Robot:
                 self.right_conn.send({"cmd": "reset"})
                 _ = self.right_conn.recv()
         else:
-            if CuroboPlanner is None:
-                self.set_planner(scene=scene)
-            elif not isinstance(self.left_planner, CuroboPlanner) or not isinstance(self.right_planner, CuroboPlanner):
+            if not isinstance(self.left_planner, CuroboPlanner) or not isinstance(self.right_planner, CuroboPlanner):
                 self.set_planner(scene=scene)
 
         self.init_joints()
@@ -259,37 +257,6 @@ class Robot:
     def set_planner(self, scene=None):
         abs_left_curobo_yml_path = os.path.join(CONFIGS.ROOT_PATH, self.left_curobo_yml_path)
         abs_right_curobo_yml_path = os.path.join(CONFIGS.ROOT_PATH, self.right_curobo_yml_path)
-
-        use_curobo = (
-            CuroboPlanner is not None
-            and self.left_planner_type == "curobo"
-            and self.right_planner_type == "curobo"
-        )
-
-        if not use_curobo:
-            self.communication_flag = False
-            self.left_planner = MplibPlanner(
-                self.left_urdf_path,
-                self.left_srdf_path,
-                self.left_move_group,
-                self.left_entity_origion_pose,
-                self.left_entity,
-                self.left_planner_type,
-                scene,
-            )
-            self.right_planner = MplibPlanner(
-                self.right_urdf_path,
-                self.right_srdf_path,
-                self.right_move_group,
-                self.right_entity_origion_pose,
-                self.right_entity,
-                self.right_planner_type,
-                scene,
-            )
-            if self.need_topp:
-                self.left_mplib_planner = self.left_planner
-                self.right_mplib_planner = self.right_planner
-            return
 
         self.communication_flag = (abs_left_curobo_yml_path != abs_right_curobo_yml_path)
 

@@ -13,7 +13,6 @@ import traceback
 import os
 import time
 import inspect
-import torch
 
 current_file_path = os.path.abspath(__file__)
 parent_directory = os.path.dirname(current_file_path)
@@ -166,10 +165,7 @@ def setup_task_config(task_name):
     Returns:
         tuple: (Task instance, task configuration dictionary)
     """
-    if task_name == "swap_dual_bottles":
-        task = class_decorator_env(task_name)
-    else:
-        task = class_decorator_gen(task_name)
+    task = class_decorator_gen(task_name)
     task_config_path = f"./task_config/{task_name}.yml"
 
     if not os.path.isfile(task_config_path):
@@ -218,10 +214,6 @@ def setup_task_config(task_name):
 
     args["left_embodiment_config"] = get_embodiment_config(args["left_robot_file"])
     args["right_embodiment_config"] = get_embodiment_config(args["right_robot_file"])
-
-    if task_name == "swap_dual_bottles" or not torch.cuda.is_available():
-        args["left_embodiment_config"]["planner"] = "mplib_screw"
-        args["right_embodiment_config"]["planner"] = "mplib_screw"
 
     args["embodiment_name"] = (
         str(embodiment_type[0]) if len(embodiment_type) == 1
