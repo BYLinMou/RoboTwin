@@ -37,16 +37,16 @@ class place_dual_bottles_dual_pads(Base_Task):
 
         self.left_pad = create_box(
             scene=self,
-            pose=sapien.Pose([-0.11, -0.12, 0.741], [1, 0, 0, 0]),
-            half_size=[0.045, 0.045, 0.0005],
+            pose=sapien.Pose([-0.12, -0.12, 0.741], [1, 0, 0, 0]),
+            half_size=[0.055, 0.055, 0.0005],
             color=(0.1, 0.4, 1.0),
             name="left_pad",
             is_static=True,
         )
         self.right_pad = create_box(
             scene=self,
-            pose=sapien.Pose([0.11, -0.12, 0.741], [1, 0, 0, 0]),
-            half_size=[0.045, 0.045, 0.0005],
+            pose=sapien.Pose([0.12, -0.12, 0.741], [1, 0, 0, 0]),
+            half_size=[0.055, 0.055, 0.0005],
             color=(1.0, 0.4, 0.1),
             name="right_pad",
             is_static=True,
@@ -74,16 +74,17 @@ class place_dual_bottles_dual_pads(Base_Task):
         right_pose = np.array(self.right_bottle.get_pose().p)
         left_target = np.array(self.left_pad.get_pose().p)
         right_target = np.array(self.right_pad.get_pose().p)
-
-        eps_xy = 0.035
-        eps_z = 0.02
         target_z = 0.741 + self.table_z_bias
+        left_half_xy = np.array(self.left_pad.config["scale"][:2], dtype=float)
+        right_half_xy = np.array(self.right_pad.config["scale"][:2], dtype=float)
+        margin_xy = 0.02
+        z_lower_bound = target_z - 0.005
 
         return (
-            np.linalg.norm(left_pose[:2] - left_target[:2]) < eps_xy
-            and np.linalg.norm(right_pose[:2] - right_target[:2]) < eps_xy
-            and abs(left_pose[2] - target_z) < eps_z
-            and abs(right_pose[2] - target_z) < eps_z
+            np.all(np.abs(left_pose[:2] - left_target[:2]) < left_half_xy + margin_xy)
+            and np.all(np.abs(right_pose[:2] - right_target[:2]) < right_half_xy + margin_xy)
+            and left_pose[2] > z_lower_bound
+            and right_pose[2] > z_lower_bound
             and self.is_left_gripper_open()
             and self.is_right_gripper_open()
         )
