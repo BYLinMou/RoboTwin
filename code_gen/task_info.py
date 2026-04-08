@@ -178,6 +178,53 @@ PLACE_DUAL_BOTTLES_DUAL_PADS = {
     },
 }
 
+PLACE_DUAL_BOTTLES_STAGGERED_PADS = {
+    "task_name": "place_dual_bottles_staggered_pads",
+    "task_description":
+    "Use both arms to pick up the two bottles and place them onto the two pads in a staggered depth layout. \
+                        The left bottle and the left pad are on opposite depth sides of the table. \
+                        The right bottle and the right pad are also on opposite depth sides, in the reverse arrangement. \
+                        This is still a dual-arm parallel placement task, not a swap task and not a handover task. \
+                        Use the predefined left_target_pose and right_target_pose, or the functional points of left_pad and right_pad, as placement targets.",
+    "current_code": """
+                class gpt_place_dual_bottles_staggered_pads(place_dual_bottles_staggered_pads):
+                    def play_once(self):
+                        pass
+                """,
+    "actor_list": {
+        "self.left_bottle": {
+            "name": "left_bottle",
+            "description": "The left-side bottle that should be placed onto the left pad on the opposite depth side.",
+            "modelname": "001_bottle",
+        },
+        "self.right_bottle": {
+            "name": "right_bottle",
+            "description": "The right-side bottle that should be placed onto the right pad on the opposite depth side.",
+            "modelname": "001_bottle",
+        },
+        "self.left_pad": {
+            "name": "left_pad",
+            "description": "The left target pad for the left bottle.",
+            "modelname": None,
+        },
+        "self.right_pad": {
+            "name": "right_pad",
+            "description": "The right target pad for the right bottle.",
+            "modelname": None,
+        },
+        "self.left_target_pose": {
+            "name": "left_target_pose",
+            "description": "The target pose on top of the left pad for placing the left bottle.",
+            "modelname": None,
+        },
+        "self.right_target_pose": {
+            "name": "right_target_pose",
+            "description": "The target pose on top of the right pad for placing the right bottle.",
+            "modelname": None,
+        }
+    },
+}
+
 SWAP_DUAL_BOTTLES = {
     "task_name": "swap_dual_bottles",
     "task_description":
