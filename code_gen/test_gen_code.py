@@ -17,8 +17,9 @@ import inspect
 current_file_path = os.path.abspath(__file__)
 parent_directory = os.path.dirname(current_file_path)
 
-SCRIPT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "script")
-CONFIGS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "task_config")
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT_PATH = os.path.join(PROJECT_ROOT, "script")
+CONFIGS_PATH = os.path.join(PROJECT_ROOT, "task_config")
 OBJECTS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets/objects")
 
 
@@ -173,6 +174,7 @@ def setup_task_config(task_name):
 
     with open(task_config_path, "r", encoding="utf-8") as f:
         args = yaml.load(f.read(), Loader=yaml.FullLoader)
+    args["task_name"] = task_name
 
     args["domain_randomization"] = {
         "random_background": False,
@@ -266,7 +268,7 @@ def run(TASK_ENV, args, check_num=10):
                 run_records.append("success!")
             else:
                 if not TASK_ENV.plan_success:
-                    if hasattr(TASK_ENV, 'left_plan_success') and not TASK_ENV.lefft_plan_success:
+                    if hasattr(TASK_ENV, 'left_plan_success') and not TASK_ENV.left_plan_success:
                         error_id = 1
                         run_records.append(error_list[1])
                     elif hasattr(TASK_ENV, 'right_plan_success') and not TASK_ENV.right_plan_success:
@@ -280,6 +282,7 @@ def run(TASK_ENV, args, check_num=10):
                     run_records.append(error_list[3])
 
                 print(f"simulate data episode {suc_num} fail! (seed = {epid})")
+                print(f"Failure reason: {run_records[-1]}")
                 fail_num += 1
 
             TASK_ENV.close()
